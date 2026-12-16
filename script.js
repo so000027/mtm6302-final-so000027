@@ -61,6 +61,7 @@ function displayDestinations() {
     $wishlist.appendChild($li);
     i++;
   }
+
 }
 
 // Populate the continent dropdown
