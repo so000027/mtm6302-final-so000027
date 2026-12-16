@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Wanderlist: My Travel Wishlist</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="shell">
+            <header class="hero">
+                <p class="eyebrow">Wanderlist</p>
+                <h1>My Travel Wishlist</h1>
+                <p>Track your dream destinations and plan your next adventure.</p>
+                <span class="hero-tag">TRAVEL WISHLIST · 06 DESTINATIONS</span>
+            </header>
+            <main>
+                <aside class="destination-maker" aria-labelledby="destination-maker-title">
+                    <p class="eyebrow">ADD A PLACE</p>
+                    <h2 id="destination-maker-title">Log your next destination.</h2>
+                    <label for="continent-select">Continent</label>
+                    <select id="continent-select" name="continent-select">
+                        <option value="">Select a continent</option>
+                    </select>
+                    <label for="country-select">Country</label>
+                    <select id="country-select" name="country-select" disabled>
+                        <option value="">Select a country</option>
+                    </select>
+                    <label for="destination-input">Name (city, region, or landmark)</label>
+                    <input type="text" id="destination-input" name="destination-input" placeholder="Enter destination name" disabled>
+                    <p id="status" role="status">Customize your Wanderlist with destinations you've visited or would like to visit.</p>
+                    <p class="small">Changes to your Wanderlist are saved in this browser.</p>
+                    <button id="create-button" type="button" disabled>Create Destination</button>
+                </aside>
+                <section class="wishlist-area" aria-labelledby="wishlist-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">MY WANDERLIST</p>
+                            <h2 id="wishlist-title">Destinations</h2>
+                        </div>
+                        <span>01 — 06</span>
+                    </div>
+                    <ul id="destination-wishlist" class="destination-wishlist"></ul>
+                </section>
+            </main>
+            <footer>
+                Made for curious minds. Illustrated assets supplied for MTM6302.
+                <p>Graphics on this page were created with the assistance of AI for educational purposes and are intended for use in this course only.</p>
+            </footer>
+        </div>
+
+        <script src="script.js" defer></script>
+</html>
