@@ -1,4 +1,3 @@
-// PROVIDED: use this collection to generate the entries.
 const $continents = [
   {
     "name": "North America",
@@ -32,11 +31,13 @@ const $destinations = JSON.parse(localStorage.getItem('destinations')) || [];
 const $continentSelect = document.getElementById('continent-select');
 const $countrySelect = document.getElementById('country-select');
 const $destinationInput = document.getElementById('destination-input');
+const $noteInput = document.getElementById('note-input');
 const $createButton = document.getElementById('create-button');
 const $wishlist = document.getElementById('destination-wishlist');
 
 function displayDestinations() {
   $wishlist.innerHTML = '';
+  let i=1;
 
   for (const destination of $destinations) {
     const $li = document.createElement('li');
@@ -44,11 +45,21 @@ function displayDestinations() {
     $li.innerHTML = `
       <div class="destination-info">
         <h3>${destination.name}</h3>
-        <p>${destination.country}, ${destination.continent}</p>
-        <input type="checkbox" ${destination.visited ? 'checked' : ''}>
+        <p class="status">${destination.country}, ${destination.continent}</p>
+        <p class="small">${destination.note ? destination.note : ''}</p>
+      </div>
+      <div class="destination-actions">
+        <div class="destination-status">
+          <label for="visited-${i}">${destination.visited ? 'Visited' : 'Not Visited'}</label>
+          <input type="checkbox" id="visited-${i}" ${destination.visited ? 'checked' : ''}>
+        </div>
+        <div class="destination-delete">
+          <button class="delete-button" id="delete-${i-1}">Delete</button>
+        </div>
       </div>
     `;
     $wishlist.appendChild($li);
+    i++;
   }
 }
 
@@ -109,11 +120,41 @@ $createButton.addEventListener('click', () => {
     continent: $continentSelect.value,
     country: $countrySelect.value,
     name: $destinationInput.value,
+    note: $noteInput.value,
     visited: false
   };
-  $destinations.push(newDestination);
+  $destinations.unshift(newDestination);
   localStorage.setItem('destinations', JSON.stringify($destinations));
   displayDestinations();
+  $continentSelect.value = '';
+  $countrySelect.value = '';
+  $countrySelect.disabled = true;
+  $destinationInput.value = '';
+  $destinationInput.disabled = true;
+  $noteInput.value = '';
+  $createButton.disabled = true;
 });
 
 displayDestinations();
+
+// Listen for changes to the visited checkboxes
+$wishlist.addEventListener('change', (event) => {
+  const checkbox = event.target.closest('input[type="checkbox"]');
+  if (checkbox) {
+    const index = Array.from($wishlist.children).indexOf(checkbox.closest('li'));
+    $destinations[index].visited = checkbox.checked;
+    localStorage.setItem('destinations', JSON.stringify($destinations));
+    displayDestinations();
+  }
+});
+
+// Listen for clicks on the delete buttons
+$wishlist.addEventListener('click', (event) => {
+  const button = event.target.closest('button.delete-button');
+  if (button) {
+    const index = parseInt(button.id.split('-')[1]);
+    $destinations.splice(index, 1);
+    localStorage.setItem('destinations', JSON.stringify($destinations));
+    displayDestinations();
+  }
+});
