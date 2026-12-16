@@ -34,12 +34,15 @@ const $destinationInput = document.getElementById('destination-input');
 const $noteInput = document.getElementById('note-input');
 const $createButton = document.getElementById('create-button');
 const $wishlist = document.getElementById('destination-wishlist');
+const $continentFilter = document.getElementById('continent-filter');
+const $statusFilter = document.getElementById('status-filter');
+const $clearButton = document.getElementById('clear-button');
 
-function displayDestinations() {
+function displayDestinations(destinations = $destinations) {
   $wishlist.innerHTML = '';
   let i=1;
 
-  for (const destination of $destinations) {
+  for (const destination of destinations) {
     const $li = document.createElement('li');
     $li.className = 'destination';
     $li.innerHTML = `
@@ -64,23 +67,24 @@ function displayDestinations() {
 
 }
 
-// Populate the continent dropdown
+// Populate the continent dropdowns
 for (const continent of $continents) {
   const $option = document.createElement('option');
   $option.value = continent.name;
   $option.textContent = continent.name;
   $continentSelect.appendChild($option);
+  $continentFilter.appendChild($option.cloneNode(true));
 }
 
-// Listen for changes to the continent dropdown
+// Listen for changes to the continent selector dropdown
 $continentSelect.addEventListener('change', () => {
   const selectedContinent = $continentSelect.value;
   const $selectedContinent = $continents.find(c => c.name === selectedContinent);
 
-  // Clear the country dropdown
+  // Clear the country selector dropdown
   $countrySelect.innerHTML = '<option value="">Select a country</option>';
 
-  // Populate the country dropdown
+  // Populate the country selector dropdown
   if ($selectedContinent) {
     $countrySelect.disabled = false;
     for (const country of $selectedContinent.countries) {
@@ -95,7 +99,7 @@ $continentSelect.addEventListener('change', () => {
   }
 });
 
-// Listen for changes to the country dropdown
+// Listen for changes to the country selector dropdown
 $countrySelect.addEventListener('change', () => {
   const selectedCountry = $countrySelect.value;
   if (selectedCountry) {
@@ -158,4 +162,27 @@ $wishlist.addEventListener('click', (event) => {
     localStorage.setItem('destinations', JSON.stringify($destinations));
     displayDestinations();
   }
+});
+
+// Listen for changes to the continent filter dropdown
+$continentFilter.addEventListener('change', () => {
+  const selectedContinent = $continentFilter.value;
+  const filteredDestinations = selectedContinent ? $destinations.filter(d => d.continent === selectedContinent) : $destinations;
+  displayDestinations(filteredDestinations);
+  $continentFilter.value = "";
+});
+
+// Listen for changes to the status filter dropdown
+$statusFilter.addEventListener('change', () => {
+  const selectedStatus = $statusFilter.value;
+  const filteredDestinations = selectedStatus === 'visited' ? $destinations.filter(d => d.visited) : selectedStatus === 'not-visited' ? $destinations.filter(d => !d.visited) : $destinations;
+  displayDestinations(filteredDestinations);
+  $statusFilter.value = "";
+});
+
+// Listen for clicks on the clear button
+$clearButton.addEventListener('click', () => {
+  localStorage.removeItem('destinations');
+  $destinations.length = 0;
+  displayDestinations();
 });
